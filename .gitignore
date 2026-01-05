@@ -16,3 +16,8 @@ env/
 
 # dotenv secret files
 **/*.env
+
+# dbfiles
+**/*.sqlite
+**/*.sqlite3
+**/*.db
