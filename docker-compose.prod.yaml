@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: prod.Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      # TODO: move this to an env file
+      POSTGRES_DB: linkedout
+      POSTGRES_USER: linkedout
+      POSTGRES_PASSWORD: linkedout
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U linkedout"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
