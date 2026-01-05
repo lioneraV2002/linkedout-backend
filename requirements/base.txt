@@ -7,7 +7,7 @@ django-cors-headers==4.9.0
 djangorestframework-simplejwt==5.5.1
 
 # documentation
-drf-spectacular==0.29.0
+drf-spectacular[sidecar]==0.29.0
 
 # db
 psycopg2-binary
