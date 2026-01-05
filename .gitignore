@@ -1,0 +1,23 @@
+# ide files
+.idea/
+.vs-code/
+.vs/
+
+# pycache objects
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+
+# virt-env
+venv/
+.venv/
+.env/
+env/
+
+# dotenv secret files
+**/*.env
+
+# dbfiles
+**/*.sqlite
+**/*.sqlite3
+**/*.db
