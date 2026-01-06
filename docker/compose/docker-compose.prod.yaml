@@ -11,6 +11,8 @@ services:
 
     env_file:
       - ../../.env
+    environment:
+      RUNTIME_ENV: Docker
     volumes:
       - static_data:/app/staticfiles
       - media_data:/app/media

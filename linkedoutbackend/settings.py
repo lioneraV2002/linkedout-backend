@@ -49,7 +49,7 @@ INSTALLED_APPS = [
     "accounts",
     "profiles",
     "posts",
-    "companies",
+    "jobs",
 ]
 
 MIDDLEWARE = [
@@ -95,6 +95,14 @@ DATABASES = {
         "PORT": os.getenv("POSTGRES_PORT", "5432"),
     }
 }
+
+if os.getenv("RUNTIME_ENV") not in ("Docker", "Production"):
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 # Password validation
 # https://docs.djangoproject.com/en/6.0/ref/settings/#auth-password-validators
